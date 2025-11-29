@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Print Express</title>
+    {% load static %}
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center">
+                        <img src="{% static 'css/logo.png' %}" alt="Print Express" class="h-10 w-auto">
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Home
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Signup Form -->
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl w-full space-y-8">
+            <div class="text-center">
+                <div class="mx-auto h-16 w-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-user-plus text-2xl text-blue-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Create Your Account</h2>
+                <p class="text-gray-600">Join Print Express and start printing smarter today</p>
+            </div>
+
+            <form id="signupForm" class="mt-8 space-y-6 bg-white p-8 rounded-xl shadow-lg">
+                <!-- User Type Selection -->
+                <div class="space-y-6">
+                    <h3 class="text-lg font-semibold text-gray-900 border-b border-gray-200 pb-2">
+                        <i class="fas fa-users mr-2 text-blue-600"></i>Account Type
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="relative">
+                            <input type="radio" id="studentType" name="userType" value="student" class="sr-only" required>
+                            <label for="studentType" class="block cursor-pointer">
+                                <div class="border-2 border-gray-200 rounded-lg p-6 hover:border-blue-500 transition-colors user-type-card">
+                                    <div class="flex items-center">
+                                        <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-user-graduate text-blue-600 text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900 text-lg">👨‍🎓 Student</h4>
+                                            <p class="text-sm text-gray-600">I'm a student looking to print documents</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div class="relative">
+                            <input type="radio" id="shopkeeperType" name="userType" value="shopkeeper" class="sr-only" required>
+                            <label for="shopkeeperType" class="block cursor-pointer">
+                                <div class="border-2 border-gray-200 rounded-lg p-6 hover:border-green-500 transition-colors user-type-card">
+                                    <div class="flex items-center">
+                                        <div class="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-store text-green-600 text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900 text-lg">🏪 Shopkeeper</h4>
+                                            <p class="text-sm text-gray-600">I own/manage a print shop</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Information (shown when student is selected) -->
+                <div id="studentFields" class="space-y-6 hidden">
+                    <h3 class="text-lg font-semibold text-gray-900 border-b border-gray-200 pb-2">
+                        <i class="fas fa-user mr-2 text-blue-600"></i>Student Information
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">
+                                First Name *
+                            </label>
+                            <input id="firstName" name="firstName" type="text" 
+                                   class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                   placeholder="Enter your first name">
+                            <div id="firstNameError" class="text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+
+                        <div>
+                            <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">
+                                Last Name *
+                            </label>
+                            <input id="lastName" name="lastName" type="text" 
+                                   class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                   placeholder="Enter your last name">
+                            <div id="lastNameError" class="text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                            Email Address *
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-envelope text-gray-400"></i>
+                            </div>
+                            <input id="email" name="email" type="email" 
+                                   class="appearance-none relative block w-full pl-10 pr-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                   placeholder="Enter your email address">
+                        </div>
+                        <div id="emailError" class="text-red-500 text-sm mt-1 hidden"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">
+                                Phone Number *
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-phone text-gray-400"></i>
+                                </div>
+                                <input id="phone" name="phone" type="tel" 
+                                       class="appearance-none relative block w-full pl-10 pr-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                       placeholder="Enter your phone number">
+                            </div>
+                            <div id="phoneError" class="text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+
+                        <div>
+                            <label for="dateOfBirth" class="block text-sm font-medium text-gray-700 mb-2">
+                                Date of Birth
+                            </label>
+                            <input id="dateOfBirth" name="dateOfBirth" type="date" 
+                                   class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                        </div>
+                    </div>
+
+                    <!-- College/Institution Information -->
+                    <div class="space-y-6">
+                        <h4 class="text-md font-semibold text-gray-900 border-b border-gray-200 pb-2">
+                            <i class="fas fa-graduation-cap mr-2 text-blue-600"></i>College/Institution Details
+                        </h4>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="collegeName" class="block text-sm font-medium text-gray-700 mb-2">
+                                    College/Institution Name *
+                                </label>
+                                <input id="collegeName" name="collegeName" type="text" 
+                                       class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                       placeholder="Enter your college name">
+                                <div id="collegeNameError" class="text-red-500 text-sm mt-1 hidden"></div>
+                            </div>
+
+                            <div>
+                                <label for="studentId" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Student ID (Optional)
+                                </label>
+                                <input id="studentId" name="studentId" type="text" 
+                                       class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                       placeholder="Enter your student ID">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="course" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Course/Program
+                                </label>
+                                <input id="course" name="course" type="text" 
+                                       class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                       placeholder="e.g., Computer Science">
+                            </div>
+                            <div>
+                                <label for="yearOfStudy" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Year of Study
+                                </label>
+                                <select id="yearOfStudy" name="yearOfStudy" 
+                                        class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                                    <option value="">Select year</option>
+                                    <option value="1">1st Year</option>
+                                    <option value="2">2nd Year</option>
+                                    <option value="3">3rd Year</option>
+                                    <option value="4">4th Year</option>
+                                    <option value="5">5th Year</option>
+                                    <option value="graduate">Graduate</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shopkeeper Information (shown when shopkeeper is selected) -->
+                <div id="shopkeeperFields" class="space-y-6 hidden">
+                    <h3 class="text-lg font-semibold text-gray-900 border-b border-gray-200 pb-2">
+                        <i class="fas fa-store mr-2 text-green-600"></i>Shop Information
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="ownerName" class="block text-sm font-medium text-gray-700 mb-2">
+                                Owner Name *
+                            </label>
+                            <input id="ownerName" name="ownerName" type="text" 
+                                   class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 sm:text-sm"
+                                   placeholder="Enter owner's full name">
+                            <div id="ownerNameError" class="text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+
+                        <div>
+                            <label for="shopName" class="block text-sm font-medium text-gray-700 mb-2">
+                                Shop Name *
+                            </label>
+                            <input id="shopName" name="shopName" type="text" 
+                                   class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 sm:text-sm"
+                                   placeholder="Enter shop name">
+                            <div id="shopNameError" class="text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="shopEmail" class="block text-sm font-medium text-gray-700 mb-2">
+                            Email Address *
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-envelope text-gray-400"></i>
+                            </div>
+                            <input id="shopEmail" name="shopEmail" type="email" 
+                                   class="appearance-none relative block w-full pl-10 pr-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 sm:text-sm"
+                                   placeholder="Enter shop email address">
+                        </div>
+                        <div id="shopEmailError" class="text-red-500 text-sm mt-1 hidden"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="shopPhone" class="block text-sm font-medium text-gray-700 mb-2">
+                                Shop Phone Number *
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-phone text-gray-400"></i>
+                                </div>
+                                <input id="shopPhone" name="shopPhone" type="tel" 
+                                       class="appearance-none relative block w-full pl-10 pr-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 sm:text-sm"
+                                       placeholder="Enter shop phone number">
+                            </div>
+                            <div id="shopPhoneError" class="text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+
+                        <div>
+                            <label for="shopLocation" class="block text-sm font-medium text-gray-700 mb-2">
+                                Shop Location *
+                            </label>
+                            <select id="shopLocation" name="shopLocation" 
+                                    class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 sm:text-sm">
+                                <option value="">Select location</option>
+                                <option value="inside">Inside College Campus</option>
+                                <option value="outside">Outside College Campus</option>
+                            </select>
+                            <div id="shopLocationError" class="text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="shopAddress" class="block text-sm font-medium text-gray-700 mb-2">
+                            Shop Address *
+                        </label>
+                        <textarea id="shopAddress" name="shopAddress" rows="3" 
+                                  class="appearance-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 sm:text-sm"
+                                  placeholder="Enter complete shop address"></textarea>
+                        <div id="shopAddressError" class="text-red-500 text-sm mt-1 hidden"></div>
+                    </div>
+
+                    <div>
+                        <label for="legalDocument" class="block text-sm font-medium text-gray-700 mb-2">
+                            Legal Document Proof *
+                        </label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                            <div class="space-y-2">
+                                <i class="fas fa-file-upload text-3xl text-gray-400"></i>
+                                <div>
+                                    <label for="legalDocumentFile" class="cursor-pointer">
+                                        <span class="text-blue-600 hover:text-blue-500 font-medium">Click to upload</span>
+                                        <span class="text-gray-500"> or drag and drop</span>
+                                    </label>
+                                    <input id="legalDocumentFile" name="legalDocumentFile" type="file" 
+                                           class="hidden" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                                </div>
+                                <p class="text-xs text-gray-500">
+                                    PDF, JPG, PNG, DOC up to 10MB (Business License, GST Certificate, etc.)
+                                </p>
+                            </div>
+                        </div>
+                        <div id="legalDocumentError" class="text-red-500 text-sm mt-1 hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Account Security -->
+                <div class="space-y-6">
+                    <h3 class="text-lg font-semibold text-gray-900 border-b border-gray-200 pb-2">
+                        <i class="fas fa-shield-alt mr-2 text-blue-600"></i>Account Security
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
+                                Password *
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-lock text-gray-400"></i>
+                                </div>
+                                <input id="password" name="password" type="password" required 
+                                       class="appearance-none relative block w-full pl-10 pr-10 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                       placeholder="Create a strong password">
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                    <button type="button" id="togglePassword" class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                                        <i class="fas fa-eye" id="eyeIcon"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="passwordError" class="text-red-500 text-sm mt-1 hidden"></div>
+                            <div class="mt-2 text-xs text-gray-500">
+                                Password must be at least 8 characters long with uppercase, lowercase, number, and special character.
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-2">
+                                Confirm Password *
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-lock text-gray-400"></i>
+                                </div>
+                                <input id="confirmPassword" name="confirmPassword" type="password" required 
+                                       class="appearance-none relative block w-full pl-10 pr-10 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                       placeholder="Confirm your password">
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                    <button type="button" id="toggleConfirmPassword" class="text-gray-400 hover:text-gray-600 focus:outline-none">
+                                        <i class="fas fa-eye" id="eyeIcon2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="confirmPasswordError" class="text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center">
+                        <input id="terms" name="terms" type="checkbox" required 
+                               class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                        <label for="terms" class="ml-2 block text-sm text-gray-700">
+                            I agree to the 
+                            <a href="#" class="font-medium text-blue-600 hover:text-blue-500">Terms of Service</a> 
+                            and 
+                            <a href="#" class="font-medium text-blue-600 hover:text-blue-500">Privacy Policy</a>
+                        </label>
+                    </div>
+
+                    <div class="flex items-center">
+                        <input id="newsletter" name="newsletter" type="checkbox" 
+                               class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                        <label for="newsletter" class="ml-2 block text-sm text-gray-700">
+                            Subscribe to our newsletter for updates and offers
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit" id="signupButton"
+                            class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                        <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                            <i class="fas fa-user-plus text-blue-500 group-hover:text-blue-400"></i>
+                        </span>
+                        Create Account
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <p class="text-sm text-gray-600">
+                        Already have an account? 
+                        <a href="/login" class="font-medium text-blue-600 hover:text-blue-500">
+                            Sign in here
+                        </a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{% static 'js/signup.js' %}"></script>
+</body>
+</html> 
